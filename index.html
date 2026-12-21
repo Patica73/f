@@ -214,43 +214,81 @@ body{
 .progress-wrap{width:min(100%,360px);margin-top:8px}
 .progress-label{display:flex;justify-content:space-between;gap:12px;
   margin-bottom:9px;font-size:12px;font-weight:800;text-align:left}
+.progress-bar{position:relative}
 .progress-track{height:13px;border-radius:999px;background:rgba(255,255,255,.25);
   border:1px solid rgba(255,255,255,.45);overflow:hidden}
-.progress-fill{height:100%;width:0;border-radius:inherit;background:var(--cream);
-  transition:width .14s linear}
+.progress-fill{position:relative;height:100%;width:0;border-radius:inherit;overflow:hidden;
+  background:linear-gradient(90deg,#f1c06f 0%,#f8dba2 55%,#fff1cf 100%);
+  box-shadow:0 0 10px rgba(255,236,190,.55);
+  transition:width .52s cubic-bezier(.22,.8,.3,1)}
+/* Brillo que recorre la parte llena cada vez que la barra avanza */
+.progress-fill::after{content:"";position:absolute;top:0;bottom:0;left:-70px;width:70px;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 100%);
+  opacity:0;pointer-events:none}
+.progress-fill.glint::after{animation:glint .8s ease-out both}
+@keyframes glint{0%{left:-70px;opacity:0}15%{opacity:1}100%{left:100%;opacity:0}}
+/* Destellos que saltan en la punta de la barra */
+.spark-layer{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.spark{position:absolute;top:50%;width:11px;height:11px;margin:-5px 0 0 -5px;
+  background:radial-gradient(circle,#fff 0 40%,#ffe7a8 75%);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  opacity:0;animation:spark .8s ease-out both}
+@keyframes spark{
+  0%{opacity:0;transform:translate(0,0) scale(0) rotate(0)}
+  25%{opacity:1;transform:translate(calc(var(--dx)*.4),calc(var(--dy)*.4)) scale(var(--s)) rotate(45deg)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0) rotate(130deg)}}
 .waiting-note{margin-top:9px!important;font-size:12px!important;opacity:.9}
 .call-popup{
-  position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;
-  width:min(340px,calc(100% - 24px));padding:16px;border-radius:20px;
-  color:#fff;background:linear-gradient(145deg,#2863c5 0%,#17418f 58%,#102d68 100%);
-  border:1px solid rgba(255,255,255,.32);
-  box-shadow:0 16px 38px rgba(8,24,66,.48),0 0 0 1px rgba(12,44,106,.35);
-  animation:callArrive .48s cubic-bezier(.2,.8,.2,1) both;text-align:left
+  position:absolute;left:18px;bottom:calc(62px + env(safe-area-inset-bottom));z-index:20;
+  width:300px;max-width:calc(100% - 36px);color:#fff;text-align:left;
+  filter:drop-shadow(0 12px 16px rgba(8,24,66,.4))
 }
-.call-topline{display:flex;align-items:center;gap:8px;margin-bottom:12px;
-  color:#dceaff;font-size:10px;font-weight:900;letter-spacing:.18em}
-.call-pulse{width:8px;height:8px;border-radius:50%;background:#7de2a2;
+/* Cuerpo de la nube: silueta con bultos + relleno acolchado */
+.call-cloud{
+  --quilt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cdefs%3E%3CradialGradient id='p'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.24'/%3E%3Cstop offset='.6' stop-color='%23fff' stop-opacity='.05'/%3E%3Cstop offset='1' stop-color='%23061640' stop-opacity='.22'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg fill='url(%23p)'%3E%3Cpolygon points='18,0 36,18 18,36 0,18'/%3E%3Cpolygon points='0,-18 18,0 0,18 -18,0'/%3E%3Cpolygon points='36,-18 54,0 36,18 18,0'/%3E%3Cpolygon points='0,18 18,36 0,54 -18,36'/%3E%3Cpolygon points='36,18 54,36 36,54 18,36'/%3E%3C/g%3E%3Cpath d='M0 18L18 0L36 18L18 36Z' fill='none' stroke='%23061640' stroke-opacity='.4' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M0 18L18 0L36 18L18 36Z' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='1' stroke-dasharray='2.5 2.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  position:relative;min-height:210px;padding:44px 30px 32px;
+  background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 38%,rgba(6,22,64,.3)),
+             var(--quilt) 0 0/34px 34px,#2a62bd;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 210' preserveAspectRatio='none'%3E%3Cg fill='%23000'%3E%3Crect x='12' y='38' width='276' height='152' rx='42'/%3E%3Ccircle cx='72' cy='48' r='46'/%3E%3Ccircle cx='152' cy='38' r='36'/%3E%3Ccircle cx='226' cy='50' r='42'/%3E%3Ccircle cx='30' cy='120' r='30'/%3E%3Ccircle cx='270' cy='118' r='30'/%3E%3Ccircle cx='80' cy='170' r='38'/%3E%3Ccircle cx='190' cy='172' r='36'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 210' preserveAspectRatio='none'%3E%3Cg fill='%23000'%3E%3Crect x='12' y='38' width='276' height='152' rx='42'/%3E%3Ccircle cx='72' cy='48' r='46'/%3E%3Ccircle cx='152' cy='38' r='36'/%3E%3Ccircle cx='226' cy='50' r='42'/%3E%3Ccircle cx='30' cy='120' r='30'/%3E%3Ccircle cx='270' cy='118' r='30'/%3E%3Ccircle cx='80' cy='170' r='38'/%3E%3Ccircle cx='190' cy='172' r='36'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
+  transform-origin:8% 100%;
+  animation:cloudGrow .8s cubic-bezier(.3,1.3,.5,1) .3s both
+}
+.call-cloud>*{animation:in .4s ease .75s both}
+/* Nubecitas que van subiendo desde la esquina inferior izquierda */
+.cloud-puff{position:absolute;border-radius:50%;
+  background:linear-gradient(145deg,#2f6ccc,#1d4a9a);
+  animation:puffPop .45s cubic-bezier(.3,1.7,.5,1) both}
+.cloud-puff-a{width:16px;height:16px;left:6px;bottom:-52px;animation-delay:0s}
+.cloud-puff-b{width:30px;height:30px;left:28px;bottom:-32px;animation-delay:.14s}
+.call-topline{position:relative;display:flex;align-items:center;gap:7px;margin-bottom:10px;
+  color:#dbe8ff;font-size:9px;font-weight:900;letter-spacing:.2em;text-shadow:0 1px 2px rgba(6,22,64,.5)}
+.call-pulse{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#7de2a2;
   box-shadow:0 0 0 0 rgba(125,226,162,.7);animation:callPulse 1.5s infinite}
-.call-content{display:flex;align-items:center;gap:13px;margin-bottom:14px}
-.call-avatar{width:65px;height:65px;flex:0 0 65px;border-radius:50%;overflow:hidden;
+.call-content{position:relative;display:flex;align-items:center;gap:13px;margin-bottom:13px}
+.call-avatar{width:56px;height:56px;flex:0 0 56px;border-radius:50%;overflow:hidden;
   display:grid;place-items:center;background:rgba(255,255,255,.18);
-  border:2px solid rgba(255,255,255,.75)}
+  border:2px solid rgba(255,255,255,.85);box-shadow:0 3px 8px rgba(6,22,64,.35)}
 .call-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
-.call-fallback{font-size:39px}
+.call-fallback{font-size:32px}
 .call-copy{min-width:0}
-.call-copy h3{font-size:21px;line-height:1.15;font-weight:900;margin:0 0 4px;color:#fff}
-.call-copy p{font-size:12px;line-height:1.35;margin:0;color:#e2edff;font-weight:600}
+.call-copy h3{font-size:19px;line-height:1.15;font-weight:900;margin:0 0 3px;color:#fff;text-shadow:0 1px 2px rgba(6,22,64,.45)}
+.call-copy p{font-size:12px;line-height:1.35;margin:0;color:#e6efff;font-weight:600;text-shadow:0 1px 2px rgba(6,22,64,.45)}
 .answer-call{
-  width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;
-  border:0;border-radius:999px;background:#20c45a;color:#fff;
-  font:900 13px/1 var(--sans);letter-spacing:.04em;cursor:pointer;
-  box-shadow:0 5px 0 #138b3d,0 8px 18px rgba(0,0,0,.22);
-  transition:transform .12s ease,filter .12s ease
+  position:relative;width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:9px;
+  border:0;border-radius:999px;background:#fff;color:#1d4a9a;
+  font:900 12px/1 var(--sans);letter-spacing:.06em;cursor:pointer;
+  box-shadow:inset 0 -3px 6px rgba(29,74,154,.16),0 4px 10px rgba(6,22,64,.28);
+  transition:transform .12s ease,opacity .12s ease
 }
-.answer-call:active{transform:translateY(3px);box-shadow:0 2px 0 #138b3d,0 4px 10px rgba(0,0,0,.2)}
-.answer-call:disabled{background:#159447;box-shadow:none;cursor:default}
-.phone-icon{font-size:22px;line-height:1;transform:rotate(-18deg)}
-@keyframes callArrive{from{opacity:0;transform:translate(24px,22px) scale(.94)}to{opacity:1;transform:translate(0,0) scale(1)}}
+.answer-call:active{transform:translateY(2px)}
+.answer-call:disabled{opacity:.7;cursor:default;transform:none}
+.phone-icon{font-size:19px;line-height:1;transform:rotate(-18deg)}
+@keyframes cloudGrow{
+  0%{opacity:0;transform:translate(-14px,22px) scale(.05)}
+  55%{opacity:1;transform:translate(0,0) scale(1.07)}
+  100%{opacity:1;transform:none}}
+@keyframes puffPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
 @keyframes callPulse{0%{box-shadow:0 0 0 0 rgba(125,226,162,.7)}70%{box-shadow:0 0 0 8px rgba(125,226,162,0)}100%{box-shadow:0 0 0 0 rgba(125,226,162,0)}}
 [hidden]{display:none!important}
 
@@ -263,6 +301,9 @@ body{
 @media (prefers-reduced-motion:reduce){
   .rise{animation:none;opacity:1}
   .ticket-body::after,.hint i{animation:none}
+  .progress-fill.glint::after{animation:none}
+  .spark{display:none}
+  .call-cloud,.call-cloud>*,.cloud-puff{animation:none}
 }
 
 /* Pantallas muy bajitas (iPhone SE / Safari con barras) */
@@ -365,7 +406,7 @@ body{
       </button>
     </nav>
 
-    <p class="hint rise" style="--d:1.4s"><i>↓</i>&nbsp; Pulsa la entrada de Eva para validarla</p>
+    <p class="hint rise" style="--d:1.4s"><i>↓</i>&nbsp; Pulsa una entrada para validar</p>
   </div>
 
   <!-- ================= PANTALLA 2: VALIDACIÓN DE EVA ================= -->
@@ -380,9 +421,12 @@ body{
         <span id="progressText">Comprobando tu entrada…</span>
         <strong id="progressPercent">0%</strong>
       </div>
-      <div class="progress-track" role="progressbar" aria-label="Progreso de comprobación"
-           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
-        <div class="progress-fill" id="progressFill"></div>
+      <div class="progress-bar">
+        <div class="progress-track" role="progressbar" aria-label="Progreso de comprobación"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="spark-layer" id="sparkLayer" aria-hidden="true"></div>
       </div>
       <p class="waiting-note" id="waitingNote" hidden>Último paso pendiente…</p>
     </div>
@@ -390,26 +434,30 @@ body{
     <!-- Llamada entrante de Pepito: permanece en pantalla hasta que Eva la atienda. -->
     <aside class="call-popup" id="pepitoCall" role="dialog" aria-labelledby="callTitle"
            aria-describedby="callDescription" hidden>
-      <div class="call-topline">
-        <span class="call-pulse" aria-hidden="true"></span>
-        <span id="callState">LLAMADA ENTRANTE</span>
-      </div>
-      <div class="call-content">
-        <div class="call-avatar">
-          <img src="./assets/pepito.png" alt="Foto de perfil de Pepito, el osito de peluche"
-               onerror="this.style.display='none';this.nextElementSibling.hidden=false">
-          <span class="call-fallback" hidden aria-hidden="true">🧸</span>
+      <span class="cloud-puff cloud-puff-a" aria-hidden="true"></span>
+      <span class="cloud-puff cloud-puff-b" aria-hidden="true"></span>
+      <div class="call-cloud">
+        <div class="call-topline">
+          <span class="call-pulse" aria-hidden="true"></span>
+          <span id="callState">LLAMADA ENTRANTE</span>
         </div>
-        <div class="call-copy">
-          <h3 id="callTitle">Pepito</h3>
-          <p id="callDescription">Te está llamando…</p>
+        <div class="call-content">
+          <div class="call-avatar">
+            <img src="./assets/pepito.png" alt="Foto de perfil de Pepito, el osito de peluche"
+                 onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+            <span class="call-fallback" hidden aria-hidden="true">🧸</span>
+          </div>
+          <div class="call-copy">
+            <h3 id="callTitle">Pepito</h3>
+            <p id="callDescription">Te está llamando…</p>
+          </div>
         </div>
+        <button class="answer-call" type="button" id="cogerLlamada">
+          <span class="phone-icon" aria-hidden="true">☎</span>
+          <span id="answerLabel">Coger la llamada</span>
+        </button>
+        <audio id="pepitoAudio" preload="auto" src="assets/pepito.mp3"></audio>
       </div>
-      <button class="answer-call" type="button" id="cogerLlamada">
-        <span class="phone-icon" aria-hidden="true">☎</span>
-        <span id="answerLabel">Coger la llamada</span>
-      </button>
-      <audio id="pepitoAudio" preload="auto" src="assets/pepito.mp3"></audio>
     </aside>
   </section>
 </div>
@@ -432,13 +480,19 @@ body{
   var answerBtn = document.getElementById('cogerLlamada');
   var answerLabel = document.getElementById('answerLabel');
   var audio = document.getElementById('pepitoAudio');
+  var ringPrimed = false;
+  var ringFailed = false;
 
   var evaOpened = false;
   var running = false;
   var callAnswered = false;
   var timer = null;
   var progress = 0;
-  var CALL_HOLD = 97;
+  var CALL_HOLD = 64;
+  var sparkLayer = document.getElementById('sparkLayer');
+  var shownPercent = 0;
+  var tweenFrame = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function showEva(){
     next.classList.add('on');
@@ -454,48 +508,148 @@ body{
     showEva();
   }
 
-  function playPepito(){
+  // El clic inicial en «Validar» desbloquea el audio del navegador.
+  // Lo reproducimos en silencio durante la espera y lo hacemos audible al entrar la llamada.
+  function prepareRingtoneFromUserGesture(){
+    audio.pause();
     audio.currentTime = 0;
+    audio.loop = true;
+    audio.volume = 1;
+    audio.muted = true;
     var playback = audio.play();
-    if(playback && typeof playback.catch === 'function'){
-      playback.catch(function(){
-        callDescription.textContent = 'Pepito está al teléfono. Activa el sonido de tu móvil si no lo escuchas.';
+    if(playback && typeof playback.then === 'function'){
+      playback.then(function(){ ringPrimed = true; }).catch(function(){
+        ringFailed = true;
       });
     }
+  }
+
+  function startRingtone(){
+    audio.loop = true;
+    audio.volume = 1;
+    audio.currentTime = 0;
+    audio.muted = false;
+    if(audio.paused){
+      var playback = audio.play();
+      if(playback && typeof playback.catch === 'function'){
+        playback.catch(function(){ ringFailed = true; });
+      }
+    }
+  }
+
+  // Si el navegador bloquea el audio, se reintenta en silencio con el primer toque en la pantalla.
+  document.addEventListener('pointerdown', function(){
+    if(ringFailed && !callAnswered && !callPopup.hidden && audio.paused){
+      ringFailed = false;
+      audio.muted = false;
+      var p = audio.play();
+      if(p && typeof p.catch === 'function'){ p.catch(function(){ ringFailed = true; }); }
+    }
+  });
+
+  function rand(min, max){ return min + Math.random() * (max - min); }
+
+  // El número sube suavemente hasta el nuevo valor, a la par que la barra.
+  function tweenPercent(to, dur){
+    var from = shownPercent;
+    var t0 = performance.now();
+    cancelAnimationFrame(tweenFrame);
+    (function frame(now){
+      var k = Math.min(1, (now - t0) / dur);
+      shownPercent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      progressPercent.textContent = shownPercent + '%';
+      if(k < 1){ tweenFrame = requestAnimationFrame(frame); }
+    })(t0);
+  }
+
+  // Brillo que cruza la barra cada vez que avanza.
+  function glint(){
+    if(reduceMotion) return;
+    progressFill.classList.remove('glint');
+    void progressFill.offsetWidth;
+    progressFill.classList.add('glint');
+  }
+
+  // Destellos que saltan en la punta de la barra mientras crece.
+  function sparkle(){
+    if(reduceMotion) return;
+    var n = 3 + Math.floor(Math.random() * 3);
+    for(var i = 0; i < n; i++){
+      setTimeout(function(){
+        var s = document.createElement('i');
+        s.className = 'spark';
+        s.style.left = progressFill.offsetWidth + 'px';
+        s.style.setProperty('--dx', rand(-16, 8).toFixed(1) + 'px');
+        s.style.setProperty('--dy', rand(-18, -4).toFixed(1) + 'px');
+        s.style.setProperty('--s', rand(.6, 1.2).toFixed(2));
+        s.addEventListener('animationend', function(){ s.remove(); });
+        sparkLayer.appendChild(s);
+      }, i * 110);
+    }
+  }
+
+  function updateStatusText(){
+    if(progress < 35){
+      progressText.textContent = 'Preparando tu entrada…';
+    }else if(progress < 75){
+      progressText.textContent = 'Comprobando los datos…';
+    }else{
+      progressText.textContent = 'Comprobación casi terminada…';
+    }
+  }
+
+  // Avance irregular: saltos distintos, ritmos distintos y alguna pausa, como una comprobación real.
+  function scheduleStep(){
+    var remaining = CALL_HOLD - progress;
+    var r = Math.random();
+    var jump;
+    if(r < .15){ jump = 1 + Math.floor(rand(0, 2)); }
+    else if(r < .8){ jump = 2 + Math.floor(rand(0, 4)); }
+    else { jump = 5 + Math.floor(rand(0, 5)); }
+    if(jump > remaining || remaining - jump < 3){ jump = remaining; }
+
+    var delay = rand(160, 560);
+    if(Math.random() < .14){ delay += rand(500, 1000); }
+    if(progress > 55){ delay += rand(120, 380); }
+
+    timer = setTimeout(function(){ advance(jump); }, delay);
+  }
+
+  function advance(jump){
+    progress = Math.min(CALL_HOLD, progress + jump);
+    progressFill.style.width = progress + '%';
+    progressTrack.setAttribute('aria-valuenow', String(progress));
+    tweenPercent(progress, 520);
+    updateStatusText();
+    glint();
+    sparkle();
+
+    if(progress >= CALL_HOLD){
+      timer = setTimeout(finishAtHold, 650);
+    }else{
+      scheduleStep();
+    }
+  }
+
+  // Al llegar al 64 % la barra se queda parada y Pepito llama.
+  function finishAtHold(){
+    timer = null;
+    running = false;
+    progressText.textContent = 'Esperando a Pepito…';
+    waitingNote.hidden = false;
+    callPopup.hidden = false;
+    startRingtone();
   }
 
   function startValidation(){
     if(running || progress >= CALL_HOLD) return;
     running = true;
+    prepareRingtoneFromUserGesture();
     validarBtn.disabled = true;
     validarBtn.textContent = 'Comprobando…';
     message.hidden = true;
     progressWrap.hidden = false;
-
-    timer = setInterval(function(){
-      progress = Math.min(CALL_HOLD, progress + 1);
-      progressFill.style.width = progress + '%';
-      progressPercent.textContent = progress + '%';
-      progressTrack.setAttribute('aria-valuenow', String(progress));
-
-      if(progress < 35){
-        progressText.textContent = 'Preparando tu entrada…';
-      }else if(progress < 75){
-        progressText.textContent = 'Comprobando los datos…';
-      }else if(progress < CALL_HOLD){
-        progressText.textContent = 'Comprobación casi terminada…';
-      }
-
-      if(progress >= CALL_HOLD){
-        clearInterval(timer);
-        timer = null;
-        running = false;
-        // Se queda deliberadamente en el 97 %: nunca se confirma ni se valida la entrada.
-        progressText.textContent = 'Esperando a Pepito…';
-        waitingNote.hidden = false;
-        callPopup.hidden = false;
-      }
-    }, 65);
+    timer = setTimeout(function(){ advance(1 + Math.floor(rand(0, 3))); }, 350);
   }
 
   function answerCall(){
@@ -505,9 +659,12 @@ body{
     answerLabel.textContent = 'Llamada atendida';
     callState.textContent = 'LLAMADA CONECTADA';
     callDescription.textContent = '¡Pepito está al habla contigo!';
+    audio.pause();
+    audio.currentTime = 0;
+    audio.muted = true;
     progressText.textContent = 'Pepito ha interrumpido la comprobación…';
     waitingNote.textContent = 'La comprobación sigue pendiente.';
-    playPepito();
+    // El tono de llamada se detiene al contestar.
     // No se incrementa más la barra ni se muestra ningún estado de entrada validada.
   }
 
