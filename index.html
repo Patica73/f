@@ -202,39 +202,56 @@ body{
 }
 .back:active{background:rgba(255,255,255,.18)}
 
-/* ---------- Validación de Eva y aparición de Pepito ---------- */
-.next{overflow-y:auto}
-.validate-btn,.sound-btn{
+/* ---------- Validación pausada y llamada entrante de Pepito ---------- */
+.next{overflow:hidden;padding:28px 22px 30px}
+.validate-btn{
   appearance:none;border:0;border-radius:999px;padding:15px 23px;
   background:var(--cream);color:var(--denim-d);font:900 12px/1.2 var(--sans);
   letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
   box-shadow:0 7px 18px rgba(80,0,0,.2)
 }
-.validate-btn:disabled{opacity:.7;cursor:default}
+.validate-btn:disabled{opacity:.75;cursor:default}
 .progress-wrap{width:min(100%,360px);margin-top:8px}
 .progress-label{display:flex;justify-content:space-between;gap:12px;
   margin-bottom:9px;font-size:12px;font-weight:800;text-align:left}
 .progress-track{height:13px;border-radius:999px;background:rgba(255,255,255,.25);
   border:1px solid rgba(255,255,255,.45);overflow:hidden}
 .progress-fill{height:100%;width:0;border-radius:inherit;background:var(--cream);
-  transition:width .12s linear}
-.pepito{width:min(100%,360px);padding:17px;border-radius:18px;
-  background:rgba(255,247,226,.96);color:#54251d;box-shadow:0 12px 30px rgba(80,0,0,.2);
-  animation:pepitoPop .55s cubic-bezier(.2,.8,.2,1) both}
-.pepito-picture{width:150px;height:150px;margin:0 auto 10px;border-radius:18px;
-  overflow:hidden;background:#f4dfc5;display:grid;place-items:center}
-.pepito-picture img{width:100%;height:100%;object-fit:contain}
-.pepito-fallback{font-size:92px}
-.pepito h3,.success-message h3{font-family:var(--script);font-size:35px;font-weight:400;
-  line-height:1.05;margin:5px 0}
-.pepito p,.success-message p{margin:7px auto 12px;color:inherit}
-.sound-btn{background:#e8a34c;color:#43251d;padding:11px 16px}
-.success-message{width:min(100%,360px);padding:18px;border-radius:18px;
-  background:rgba(255,247,226,.97);color:#54251d;animation:pepitoPop .5s ease both}
-.success-icon{width:54px;height:54px;margin:0 auto 8px;border-radius:50%;
-  display:grid;place-items:center;background:#23864b;color:white;font-size:32px;font-weight:900}
-@keyframes pepitoPop{from{opacity:0;transform:translateY(18px) scale(.92)}
-  to{opacity:1;transform:translateY(0) scale(1)}}
+  transition:width .14s linear}
+.waiting-note{margin-top:9px!important;font-size:12px!important;opacity:.9}
+.call-popup{
+  position:absolute;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;
+  width:min(340px,calc(100% - 24px));padding:16px;border-radius:20px;
+  color:#fff;background:linear-gradient(145deg,#2863c5 0%,#17418f 58%,#102d68 100%);
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:0 16px 38px rgba(8,24,66,.48),0 0 0 1px rgba(12,44,106,.35);
+  animation:callArrive .48s cubic-bezier(.2,.8,.2,1) both;text-align:left
+}
+.call-topline{display:flex;align-items:center;gap:8px;margin-bottom:12px;
+  color:#dceaff;font-size:10px;font-weight:900;letter-spacing:.18em}
+.call-pulse{width:8px;height:8px;border-radius:50%;background:#7de2a2;
+  box-shadow:0 0 0 0 rgba(125,226,162,.7);animation:callPulse 1.5s infinite}
+.call-content{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.call-avatar{width:65px;height:65px;flex:0 0 65px;border-radius:50%;overflow:hidden;
+  display:grid;place-items:center;background:rgba(255,255,255,.18);
+  border:2px solid rgba(255,255,255,.75)}
+.call-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
+.call-fallback{font-size:39px}
+.call-copy{min-width:0}
+.call-copy h3{font-size:21px;line-height:1.15;font-weight:900;margin:0 0 4px;color:#fff}
+.call-copy p{font-size:12px;line-height:1.35;margin:0;color:#e2edff;font-weight:600}
+.answer-call{
+  width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;
+  border:0;border-radius:999px;background:#20c45a;color:#fff;
+  font:900 13px/1 var(--sans);letter-spacing:.04em;cursor:pointer;
+  box-shadow:0 5px 0 #138b3d,0 8px 18px rgba(0,0,0,.22);
+  transition:transform .12s ease,filter .12s ease
+}
+.answer-call:active{transform:translateY(3px);box-shadow:0 2px 0 #138b3d,0 4px 10px rgba(0,0,0,.2)}
+.answer-call:disabled{background:#159447;box-shadow:none;cursor:default}
+.phone-icon{font-size:22px;line-height:1;transform:rotate(-18deg)}
+@keyframes callArrive{from{opacity:0;transform:translate(24px,22px) scale(.94)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes callPulse{0%{box-shadow:0 0 0 0 rgba(125,226,162,.7)}70%{box-shadow:0 0 0 8px rgba(125,226,162,0)}100%{box-shadow:0 0 0 0 rgba(125,226,162,0)}}
 [hidden]{display:none!important}
 
 /* ---------- Animaciones ---------- */
@@ -354,42 +371,47 @@ body{
   <!-- ================= PANTALLA 2: VALIDACIÓN DE EVA ================= -->
   <section class="next" id="siguiente" aria-live="polite">
     <h2 class="script" id="quien">Entrada de Eva</h2>
-    <p id="validationMessage">Pulsa el botón para comenzar a validar tu entrada.</p>
+    <p id="validationMessage">Pulsa el botón para comenzar la comprobación de tu entrada.</p>
 
     <button class="validate-btn" type="button" id="validar">Validar mi entrada</button>
 
     <div class="progress-wrap" id="progressWrap" hidden>
       <div class="progress-label">
-        <span id="progressText">Preparando validación…</span>
+        <span id="progressText">Comprobando tu entrada…</span>
         <strong id="progressPercent">0%</strong>
       </div>
-      <div class="progress-track" role="progressbar" aria-label="Progreso de validación"
+      <div class="progress-track" role="progressbar" aria-label="Progreso de comprobación"
            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
         <div class="progress-fill" id="progressFill"></div>
       </div>
+      <p class="waiting-note" id="waitingNote" hidden>Último paso pendiente…</p>
     </div>
 
-    <div class="pepito" id="pepito" hidden>
-      <div class="pepito-picture">
-        <img src="assets/pepito.png" alt="Pepito, el osito de peluche"
-             onerror="this.style.display='none';this.nextElementSibling.hidden=false">
-        <span class="pepito-fallback" hidden aria-hidden="true">🧸</span>
+    <!-- Llamada entrante de Pepito: permanece en pantalla hasta que Eva la atienda. -->
+    <aside class="call-popup" id="pepitoCall" role="dialog" aria-labelledby="callTitle"
+           aria-describedby="callDescription" hidden>
+      <div class="call-topline">
+        <span class="call-pulse" aria-hidden="true"></span>
+        <span id="callState">LLAMADA ENTRANTE</span>
       </div>
-      <h3>¡Ha llegado Pepito!</h3>
-      <p>Pepito está comprobando los últimos detalles…</p>
-      <button class="sound-btn" type="button" id="reproducirSonido">🔊 Escuchar a Pepito</button>
-    </div>
-
-    <div class="success-message" id="successMessage" hidden>
-      <div class="success-icon">✓</div>
-      <h3>¡Entrada validada!</h3>
-      <p>Eva, tu entrada para ver a Lucho RK está lista. ¡Que disfrutes muchísimo!</p>
-    </div>
-
-    <audio id="pepitoAudio" preload="auto" src="assets/pepito.mp3"></audio>
-    <button class="back" type="button" id="volver">Volver</button>
+      <div class="call-content">
+        <div class="call-avatar">
+          <img src="./assets/pepito.png" alt="Foto de perfil de Pepito, el osito de peluche"
+               onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+          <span class="call-fallback" hidden aria-hidden="true">🧸</span>
+        </div>
+        <div class="call-copy">
+          <h3 id="callTitle">Pepito</h3>
+          <p id="callDescription">Te está llamando…</p>
+        </div>
+      </div>
+      <button class="answer-call" type="button" id="cogerLlamada">
+        <span class="phone-icon" aria-hidden="true">☎</span>
+        <span id="answerLabel">Coger la llamada</span>
+      </button>
+      <audio id="pepitoAudio" preload="auto" src="assets/pepito.mp3"></audio>
+    </aside>
   </section>
-
 </div>
 
 <script>
@@ -397,22 +419,26 @@ body{
   var inicio = document.getElementById('inicio');
   var next = document.getElementById('siguiente');
   var validarBtn = document.getElementById('validar');
-  var volverBtn = document.getElementById('volver');
   var message = document.getElementById('validationMessage');
   var progressWrap = document.getElementById('progressWrap');
   var progressText = document.getElementById('progressText');
   var progressPercent = document.getElementById('progressPercent');
   var progressFill = document.getElementById('progressFill');
   var progressTrack = document.getElementById('progressTrack');
-  var pepito = document.getElementById('pepito');
-  var success = document.getElementById('successMessage');
+  var waitingNote = document.getElementById('waitingNote');
+  var callPopup = document.getElementById('pepitoCall');
+  var callState = document.getElementById('callState');
+  var callDescription = document.getElementById('callDescription');
+  var answerBtn = document.getElementById('cogerLlamada');
+  var answerLabel = document.getElementById('answerLabel');
   var audio = document.getElementById('pepitoAudio');
-  var soundBtn = document.getElementById('reproducirSonido');
 
+  var evaOpened = false;
   var running = false;
-  var finished = false;
+  var callAnswered = false;
   var timer = null;
-  var pepitoShown = false;
+  var progress = 0;
+  var CALL_HOLD = 97;
 
   function showEva(){
     next.classList.add('on');
@@ -420,24 +446,12 @@ body{
     window.scrollTo(0,0);
   }
 
-  function resetValidation(){
-    if(timer){ clearInterval(timer); timer = null; }
-    running = false;
-    finished = false;
-    pepitoShown = false;
-    validarBtn.disabled = false;
-    validarBtn.hidden = false;
-    message.hidden = false;
-    message.textContent = 'Pulsa el botón para comenzar a validar tu entrada.';
-    progressWrap.hidden = true;
-    progressFill.style.width = '0%';
-    progressPercent.textContent = '0%';
-    progressText.textContent = 'Preparando validación…';
-    progressTrack.setAttribute('aria-valuenow','0');
-    pepito.hidden = true;
-    success.hidden = true;
-    audio.pause();
-    audio.currentTime = 0;
+  function enterEva(){
+    if(evaOpened) return;
+    evaOpened = true;
+    // La navegación atrás del navegador no devuelve a la pantalla de las entradas.
+    history.pushState({evaView:true}, '', location.pathname + location.search + '#/eva');
+    showEva();
   }
 
   function playPepito(){
@@ -445,77 +459,76 @@ body{
     var playback = audio.play();
     if(playback && typeof playback.catch === 'function'){
       playback.catch(function(){
-        soundBtn.textContent = '🔊 Toca para escuchar a Pepito';
+        callDescription.textContent = 'Pepito está al teléfono. Activa el sonido de tu móvil si no lo escuchas.';
       });
     }
   }
 
   function startValidation(){
-    if(running || finished) return;
+    if(running || progress >= CALL_HOLD) return;
     running = true;
     validarBtn.disabled = true;
-    validarBtn.textContent = 'Validando…';
+    validarBtn.textContent = 'Comprobando…';
     message.hidden = true;
     progressWrap.hidden = false;
 
-    var progress = 0;
     timer = setInterval(function(){
-      progress = Math.min(100, progress + 1);
+      progress = Math.min(CALL_HOLD, progress + 1);
       progressFill.style.width = progress + '%';
       progressPercent.textContent = progress + '%';
       progressTrack.setAttribute('aria-valuenow', String(progress));
 
       if(progress < 35){
-        progressText.textContent = 'Comprobando tu entrada…';
-      }else if(progress < 80){
-        progressText.textContent = 'Verificando los datos…';
-      }else if(progress < 100){
-        progressText.textContent = 'Pepito está revisando el último detalle…';
-        if(!pepitoShown){
-          pepitoShown = true;
-          pepito.hidden = false;
-          playPepito();
-        }
+        progressText.textContent = 'Preparando tu entrada…';
+      }else if(progress < 75){
+        progressText.textContent = 'Comprobando los datos…';
+      }else if(progress < CALL_HOLD){
+        progressText.textContent = 'Comprobación casi terminada…';
       }
 
-      if(progress >= 100){
+      if(progress >= CALL_HOLD){
         clearInterval(timer);
         timer = null;
         running = false;
-        finished = true;
-        progressText.textContent = '¡Validación completada!';
-        validarBtn.hidden = true;
-        success.hidden = false;
+        // Se queda deliberadamente en el 97 %: nunca se confirma ni se valida la entrada.
+        progressText.textContent = 'Esperando a Pepito…';
+        waitingNote.hidden = false;
+        callPopup.hidden = false;
       }
     }, 65);
   }
 
-  function render(){
-    var hash = location.hash;
-    if(hash === '#/eva'){
-      showEva();
-    }else if(hash === '#/jose'){
-      // La entrada de José permanece bloqueada, incluso si se escribe la ruta.
-      history.replaceState(null, '', location.pathname + location.search);
-      next.classList.remove('on');
-      inicio.style.visibility = '';
-      resetValidation();
-    }else{
-      next.classList.remove('on');
-      inicio.style.visibility = '';
-      resetValidation();
-    }
+  function answerCall(){
+    if(callAnswered) return;
+    callAnswered = true;
+    answerBtn.disabled = true;
+    answerLabel.textContent = 'Llamada atendida';
+    callState.textContent = 'LLAMADA CONECTADA';
+    callDescription.textContent = '¡Pepito está al habla contigo!';
+    progressText.textContent = 'Pepito ha interrumpido la comprobación…';
+    waitingNote.textContent = 'La comprobación sigue pendiente.';
+    playPepito();
+    // No se incrementa más la barra ni se muestra ningún estado de entrada validada.
   }
 
   document.querySelectorAll('.ticket[data-who="eva"]').forEach(function(btn){
-    btn.addEventListener('click', function(){ location.hash = '#/eva'; });
+    btn.addEventListener('click', enterEva);
   });
   validarBtn.addEventListener('click', startValidation);
-  soundBtn.addEventListener('click', playPepito);
-  volverBtn.addEventListener('click', function(){ location.hash = ''; });
+  answerBtn.addEventListener('click', answerCall);
 
-  window.addEventListener('hashchange', render);
-  render();
+  // Si Eva pulsa Atrás, se mantiene en esta pantalla. No hay botón para regresar.
+  window.addEventListener('popstate', function(){
+    if(evaOpened){
+      history.pushState({evaView:true}, '', location.pathname + location.search + '#/eva');
+      showEva();
+    }
+  });
+
+  if(location.hash === '#/eva'){
+    evaOpened = true;
+    showEva();
+  }
 })();
 </script>
 </body>
