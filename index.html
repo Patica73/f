@@ -174,6 +174,13 @@ body{
 }
 .go svg{width:18px;height:18px}
 
+.status{display:block;margin-top:5px;font-size:9px;line-height:1.25;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.status.pending{color:#ffe7a8}
+.status.done{color:#d9e3f4}
+.ticket:disabled{cursor:not-allowed;filter:grayscale(.62) opacity(.72);transform:none}
+.ticket:disabled:active{transform:none}
+.ticket:disabled .ticket-body::after{display:none}
+
 .hint{
   margin-top:auto;padding-top:22px;text-align:center;position:relative;z-index:1;
   font-weight:800;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);
@@ -194,6 +201,41 @@ body{
   font:800 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;padding:14px 22px;border-radius:999px;cursor:pointer;
 }
 .back:active{background:rgba(255,255,255,.18)}
+
+/* ---------- Validación de Eva y aparición de Pepito ---------- */
+.next{overflow-y:auto}
+.validate-btn,.sound-btn{
+  appearance:none;border:0;border-radius:999px;padding:15px 23px;
+  background:var(--cream);color:var(--denim-d);font:900 12px/1.2 var(--sans);
+  letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+  box-shadow:0 7px 18px rgba(80,0,0,.2)
+}
+.validate-btn:disabled{opacity:.7;cursor:default}
+.progress-wrap{width:min(100%,360px);margin-top:8px}
+.progress-label{display:flex;justify-content:space-between;gap:12px;
+  margin-bottom:9px;font-size:12px;font-weight:800;text-align:left}
+.progress-track{height:13px;border-radius:999px;background:rgba(255,255,255,.25);
+  border:1px solid rgba(255,255,255,.45);overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:inherit;background:var(--cream);
+  transition:width .12s linear}
+.pepito{width:min(100%,360px);padding:17px;border-radius:18px;
+  background:rgba(255,247,226,.96);color:#54251d;box-shadow:0 12px 30px rgba(80,0,0,.2);
+  animation:pepitoPop .55s cubic-bezier(.2,.8,.2,1) both}
+.pepito-picture{width:150px;height:150px;margin:0 auto 10px;border-radius:18px;
+  overflow:hidden;background:#f4dfc5;display:grid;place-items:center}
+.pepito-picture img{width:100%;height:100%;object-fit:contain}
+.pepito-fallback{font-size:92px}
+.pepito h3,.success-message h3{font-family:var(--script);font-size:35px;font-weight:400;
+  line-height:1.05;margin:5px 0}
+.pepito p,.success-message p{margin:7px auto 12px;color:inherit}
+.sound-btn{background:#e8a34c;color:#43251d;padding:11px 16px}
+.success-message{width:min(100%,360px);padding:18px;border-radius:18px;
+  background:rgba(255,247,226,.97);color:#54251d;animation:pepitoPop .5s ease both}
+.success-icon{width:54px;height:54px;margin:0 auto 8px;border-radius:50%;
+  display:grid;place-items:center;background:#23864b;color:white;font-size:32px;font-weight:900}
+@keyframes pepitoPop{from{opacity:0;transform:translateY(18px) scale(.92)}
+  to{opacity:1;transform:translateY(0) scale(1)}}
+[hidden]{display:none!important}
 
 /* ---------- Animaciones ---------- */
 .rise{opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
@@ -277,47 +319,74 @@ body{
   <div class="content" id="inicio">
     <header class="eyebrow rise" style="--d:.05s"><span>Sordo De Un Pie Tour</span></header>
 
-    <h1 class="hero">
-      <span class="script l1 rise" style="--d:.2s">¡Felicidades,</span>
-      <span class="script l2 rise" style="--d:.38s">Eva!</span>
-    </h1>
-
     <p class="msg rise" style="--d:.6s">
       Tienes <b>dos entradas</b> para ver a <b>Lucho&nbsp;RK</b> en directo.
-      Has juntado las dos mitades y has llegado hasta aquí… esto no ha hecho más que empezar.
+      Debes verificar o validar la entrada que todavía está pendiente. La entrada de José ya está validada y no permite volver a acceder.
     </p>
 
-    <h2 class="ask rise" style="--d:.8s">¿A cuál quieres acceder?</h2>
+    <h2 class="ask rise" style="--d:.8s">Valida tu entrada</h2>
 
-    <nav class="tickets" aria-label="Elige una entrada">
-      <button class="ticket rise" type="button" data-who="jose" style="--d:.95s;--sheen:2.2s" aria-label="Entrada de Jose">
+    <nav class="tickets" aria-label="Estado de las entradas">
+      <button class="ticket rise" type="button" data-who="eva" style="--d:.95s;--sheen:2.2s" aria-label="Validar entrada de Eva">
         <span class="ticket-body">
-          <span class="stub"><small>Acceso</small><b>01</b></span>
-          <span class="main"><small>Entrada de</small><strong>Jose</strong></span>
+          <span class="stub"><small>Validar</small><b>01</b></span>
+          <span class="main"><small>Entrada de</small><strong>Eva</strong><span class="status pending">Pendiente de validar</span></span>
           <span class="go" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </span>
       </button>
 
-      <button class="ticket rise" type="button" data-who="eva" style="--d:1.1s;--sheen:3.4s" aria-label="Entrada de Eva">
+      <button class="ticket rise" type="button" disabled aria-disabled="true" style="--d:1.1s;--sheen:3.4s" aria-label="Entrada de José ya validada. Acceso bloqueado">
         <span class="ticket-body">
-          <span class="stub"><small>Acceso</small><b>02</b></span>
-          <span class="main"><small>Entrada de</small><strong>Eva</strong></span>
+          <span class="stub"><small>Validada</small><b>02</b></span>
+          <span class="main"><small>Entrada de</small><strong>José</strong><span class="status done">Ya validada · acceso bloqueado</span></span>
           <span class="go" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
           </span>
         </span>
       </button>
     </nav>
 
-    <p class="hint rise" style="--d:1.4s"><i>↓</i>&nbsp; Toca una entrada para empezar</p>
+    <p class="hint rise" style="--d:1.4s"><i>↓</i>&nbsp; Pulsa la entrada de Eva para validarla</p>
   </div>
 
-  <!-- ================= PANTALLA 2: marcador de posición ================= -->
+  <!-- ================= PANTALLA 2: VALIDACIÓN DE EVA ================= -->
   <section class="next" id="siguiente" aria-live="polite">
-    <h2 class="script" id="quien">…</h2>
-    <p>Aquí irá la siguiente pantalla de la gymkhana.</p>
+    <h2 class="script" id="quien">Entrada de Eva</h2>
+    <p id="validationMessage">Pulsa el botón para comenzar a validar tu entrada.</p>
+
+    <button class="validate-btn" type="button" id="validar">Validar mi entrada</button>
+
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <div class="progress-label">
+        <span id="progressText">Preparando validación…</span>
+        <strong id="progressPercent">0%</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Progreso de validación"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="pepito" id="pepito" hidden>
+      <div class="pepito-picture">
+        <img src="assets/pepito.png" alt="Pepito, el osito de peluche"
+             onerror="this.style.display='none';this.nextElementSibling.hidden=false">
+        <span class="pepito-fallback" hidden aria-hidden="true">🧸</span>
+      </div>
+      <h3>¡Ha llegado Pepito!</h3>
+      <p>Pepito está comprobando los últimos detalles…</p>
+      <button class="sound-btn" type="button" id="reproducirSonido">🔊 Escuchar a Pepito</button>
+    </div>
+
+    <div class="success-message" id="successMessage" hidden>
+      <div class="success-icon">✓</div>
+      <h3>¡Entrada validada!</h3>
+      <p>Eva, tu entrada para ver a Lucho RK está lista. ¡Que disfrutes muchísimo!</p>
+    </div>
+
+    <audio id="pepitoAudio" preload="auto" src="assets/pepito.mp3"></audio>
     <button class="back" type="button" id="volver">Volver</button>
   </section>
 
@@ -326,31 +395,124 @@ body{
 <script>
 (function(){
   var inicio = document.getElementById('inicio');
-  var next   = document.getElementById('siguiente');
-  var quien  = document.getElementById('quien');
-  var nombres = { jose: 'Jose', eva: 'Eva' };
+  var next = document.getElementById('siguiente');
+  var validarBtn = document.getElementById('validar');
+  var volverBtn = document.getElementById('volver');
+  var message = document.getElementById('validationMessage');
+  var progressWrap = document.getElementById('progressWrap');
+  var progressText = document.getElementById('progressText');
+  var progressPercent = document.getElementById('progressPercent');
+  var progressFill = document.getElementById('progressFill');
+  var progressTrack = document.getElementById('progressTrack');
+  var pepito = document.getElementById('pepito');
+  var success = document.getElementById('successMessage');
+  var audio = document.getElementById('pepitoAudio');
+  var soundBtn = document.getElementById('reproducirSonido');
 
-  function render(){
-    var m = location.hash.match(/^#\/(jose|eva)$/);
-    if(m){
-      quien.textContent = 'Entrada de ' + nombres[m[1]];
-      next.classList.add('on');
-      inicio.style.visibility = 'hidden';
-      window.scrollTo(0,0);
-    }else{
-      next.classList.remove('on');
-      inicio.style.visibility = '';
+  var running = false;
+  var finished = false;
+  var timer = null;
+  var pepitoShown = false;
+
+  function showEva(){
+    next.classList.add('on');
+    inicio.style.visibility = 'hidden';
+    window.scrollTo(0,0);
+  }
+
+  function resetValidation(){
+    if(timer){ clearInterval(timer); timer = null; }
+    running = false;
+    finished = false;
+    pepitoShown = false;
+    validarBtn.disabled = false;
+    validarBtn.hidden = false;
+    message.hidden = false;
+    message.textContent = 'Pulsa el botón para comenzar a validar tu entrada.';
+    progressWrap.hidden = true;
+    progressFill.style.width = '0%';
+    progressPercent.textContent = '0%';
+    progressText.textContent = 'Preparando validación…';
+    progressTrack.setAttribute('aria-valuenow','0');
+    pepito.hidden = true;
+    success.hidden = true;
+    audio.pause();
+    audio.currentTime = 0;
+  }
+
+  function playPepito(){
+    audio.currentTime = 0;
+    var playback = audio.play();
+    if(playback && typeof playback.catch === 'function'){
+      playback.catch(function(){
+        soundBtn.textContent = '🔊 Toca para escuchar a Pepito';
+      });
     }
   }
 
-  document.querySelectorAll('.ticket').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      location.hash = '#/' + btn.getAttribute('data-who');
-    });
+  function startValidation(){
+    if(running || finished) return;
+    running = true;
+    validarBtn.disabled = true;
+    validarBtn.textContent = 'Validando…';
+    message.hidden = true;
+    progressWrap.hidden = false;
+
+    var progress = 0;
+    timer = setInterval(function(){
+      progress = Math.min(100, progress + 1);
+      progressFill.style.width = progress + '%';
+      progressPercent.textContent = progress + '%';
+      progressTrack.setAttribute('aria-valuenow', String(progress));
+
+      if(progress < 35){
+        progressText.textContent = 'Comprobando tu entrada…';
+      }else if(progress < 80){
+        progressText.textContent = 'Verificando los datos…';
+      }else if(progress < 100){
+        progressText.textContent = 'Pepito está revisando el último detalle…';
+        if(!pepitoShown){
+          pepitoShown = true;
+          pepito.hidden = false;
+          playPepito();
+        }
+      }
+
+      if(progress >= 100){
+        clearInterval(timer);
+        timer = null;
+        running = false;
+        finished = true;
+        progressText.textContent = '¡Validación completada!';
+        validarBtn.hidden = true;
+        success.hidden = false;
+      }
+    }, 65);
+  }
+
+  function render(){
+    var hash = location.hash;
+    if(hash === '#/eva'){
+      showEva();
+    }else if(hash === '#/jose'){
+      // La entrada de José permanece bloqueada, incluso si se escribe la ruta.
+      history.replaceState(null, '', location.pathname + location.search);
+      next.classList.remove('on');
+      inicio.style.visibility = '';
+      resetValidation();
+    }else{
+      next.classList.remove('on');
+      inicio.style.visibility = '';
+      resetValidation();
+    }
+  }
+
+  document.querySelectorAll('.ticket[data-who="eva"]').forEach(function(btn){
+    btn.addEventListener('click', function(){ location.hash = '#/eva'; });
   });
-  document.getElementById('volver').addEventListener('click', function(){
-    location.hash = '';
-  });
+  validarBtn.addEventListener('click', startValidation);
+  soundBtn.addEventListener('click', playPepito);
+  volverBtn.addEventListener('click', function(){ location.hash = ''; });
 
   window.addEventListener('hashchange', render);
   render();
